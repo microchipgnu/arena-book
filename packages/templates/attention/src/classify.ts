@@ -5,11 +5,7 @@
  * and contextual signals. Classification can always be overridden manually.
  */
 
-import type {
-  TextRole,
-  ClassificationContext,
-  ClassificationResult,
-} from "./types.ts";
+import type { TextRole, ClassificationContext, ClassificationResult } from "./types.ts";
 import { countWords, ROLE_LIMITS } from "./constraints.ts";
 
 /**
@@ -100,21 +96,11 @@ export function inferRoleFromLength(wordCount: number): TextRole {
   if (wordCount <= ROLE_LIMITS.CONTEXT) {
     return "CONTEXT";
   }
-  // Anything longer defaults to MANIFESTO (the most permissive)
   return "MANIFESTO";
 }
 
 /**
  * Classify text into an appropriate role based on content and context.
- *
- * Heuristics (in priority order):
- * 1. Quote patterns → QUOTE
- * 2. Definition patterns → DEFINITION
- * 3. Field note patterns → FIELD_NOTE
- * 4. Excerpt patterns → EXCERPT
- * 5. Short text near image → CAPTION
- * 6. First block in channel + long → MANIFESTO
- * 7. Length-based fallback
  */
 export function classifyTextRole(
   text: string,
@@ -123,7 +109,6 @@ export function classifyTextRole(
   const trimmed = text.trim();
   const wordCount = countWords(trimmed);
 
-  // Empty or near-empty text
   if (wordCount === 0) {
     return {
       role: "CAPTION",
@@ -132,7 +117,6 @@ export function classifyTextRole(
     };
   }
 
-  // Check for quote patterns (high priority)
   if (hasQuotePattern(trimmed)) {
     return {
       role: "QUOTE",
@@ -141,7 +125,6 @@ export function classifyTextRole(
     };
   }
 
-  // Check for definition patterns
   if (hasDefinitionPattern(trimmed)) {
     return {
       role: "DEFINITION",
@@ -150,7 +133,6 @@ export function classifyTextRole(
     };
   }
 
-  // Check for field note patterns
   if (matchesAny(trimmed, FIELD_NOTE_PATTERNS)) {
     return {
       role: "FIELD_NOTE",
@@ -159,7 +141,6 @@ export function classifyTextRole(
     };
   }
 
-  // Check for excerpt patterns
   if (matchesAny(trimmed, EXCERPT_PATTERNS)) {
     return {
       role: "EXCERPT",
@@ -168,11 +149,7 @@ export function classifyTextRole(
     };
   }
 
-  // Short text adjacent to image → CAPTION
-  if (
-    context.hasAdjacentImage &&
-    wordCount <= ROLE_LIMITS.CAPTION
-  ) {
+  if (context.hasAdjacentImage && wordCount <= ROLE_LIMITS.CAPTION) {
     return {
       role: "CAPTION",
       confidence: "HIGH",
@@ -180,11 +157,7 @@ export function classifyTextRole(
     };
   }
 
-  // Short text adjacent to image but slightly longer → ANNOTATION
-  if (
-    context.hasAdjacentImage &&
-    wordCount <= ROLE_LIMITS.ANNOTATION
-  ) {
+  if (context.hasAdjacentImage && wordCount <= ROLE_LIMITS.ANNOTATION) {
     return {
       role: "ANNOTATION",
       confidence: "MEDIUM",
@@ -192,7 +165,6 @@ export function classifyTextRole(
     };
   }
 
-  // First block in channel with substantial length → potential MANIFESTO
   if (context.isFirstInChannel && wordCount > ROLE_LIMITS.CONTEXT) {
     return {
       role: "MANIFESTO",
@@ -201,10 +173,7 @@ export function classifyTextRole(
     };
   }
 
-  // Fallback to length-based classification
   const inferredRole = inferRoleFromLength(wordCount);
-
-  // Determine confidence based on how well the length fits the role
   const limit = ROLE_LIMITS[inferredRole];
   const ratio = wordCount / limit;
 

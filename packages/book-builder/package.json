@@ -10,7 +10,10 @@
   },
   "dependencies": {
     "@arena-epub/shared": "workspace:*",
-    "epubook": "^0.0.11"
+    "@arena-epub/template-core": "workspace:*",
+    "@arena-epub/arena-client": "workspace:*",
+    "@arena-epub/normalizer": "workspace:*",
+    "@arena-epub/assets": "workspace:*",
+    "@epubook/core": "^0.0.11"
   }
 }
-

@@ -4,14 +4,7 @@
  * Hard limits prevent "blog-post creep" — text should be signal, not content.
  */
 
-import type {
-  TextRole,
-  TextFragment,
-  Spread,
-  ValidationResult,
-  ValidationError,
-  ValidationWarning,
-} from "./types.ts";
+import type { TextRole, TextFragment, Spread } from "./types.ts";
 
 /**
  * Maximum word counts per text role.
@@ -51,7 +44,6 @@ export function countWords(text: string): number {
     return 0;
   }
 
-  // Normalize whitespace and split
   const words = text
     .trim()
     .split(/\s+/)
@@ -77,13 +69,33 @@ export function isWithinLimit(text: string, role: TextRole): boolean {
 }
 
 /**
+ * Validation result type
+ */
+export type ValidationResult = {
+  valid: boolean;
+  errors: ValidationError[];
+  warnings: ValidationWarning[];
+};
+
+export type ValidationError = {
+  code: "EXCEEDS_WORD_LIMIT" | "EMPTY_BODY" | "INVALID_ROLE";
+  message: string;
+  fragmentId?: string;
+};
+
+export type ValidationWarning = {
+  code: "APPROACHING_LIMIT" | "NO_BINDING" | "LONG_FOR_ROLE";
+  message: string;
+  fragmentId?: string;
+};
+
+/**
  * Validate a single text fragment against its role constraints.
  */
 export function validateFragment(fragment: TextFragment): ValidationResult {
   const errors: ValidationError[] = [];
   const warnings: ValidationWarning[] = [];
 
-  // Check for empty body
   if (!fragment.body || fragment.body.trim().length === 0) {
     errors.push({
       code: "EMPTY_BODY",
@@ -93,7 +105,6 @@ export function validateFragment(fragment: TextFragment): ValidationResult {
     return { valid: false, errors, warnings };
   }
 
-  // Check word count against role limit
   const limit = ROLE_LIMITS[fragment.role];
   const actualWordCount = countWords(fragment.body);
 
@@ -105,7 +116,6 @@ export function validateFragment(fragment: TextFragment): ValidationResult {
     });
   }
 
-  // Warning if approaching limit (> 80%)
   const threshold = Math.floor(limit * 0.8);
   if (actualWordCount > threshold && actualWordCount <= limit) {
     warnings.push({
@@ -115,7 +125,6 @@ export function validateFragment(fragment: TextFragment): ValidationResult {
     });
   }
 
-  // Warning if no binding for roles that typically need one
   const bindingExpectedRoles: TextRole[] = ["CAPTION", "ANNOTATION"];
   if (bindingExpectedRoles.includes(fragment.role) && !fragment.binding) {
     warnings.push({
@@ -125,7 +134,6 @@ export function validateFragment(fragment: TextFragment): ValidationResult {
     });
   }
 
-  // Check if wordCount field matches actual
   if (fragment.wordCount !== actualWordCount) {
     warnings.push({
       code: "LONG_FOR_ROLE",
@@ -154,7 +162,6 @@ export function validateSpread(spread: Spread): ValidationResult {
     allWarnings.push(...result.warnings);
   }
 
-  // Check spread-level constraints
   if (spread.layout === "IMAGE_DOMINANT" && spread.images.length === 0) {
     allErrors.push({
       code: "INVALID_ROLE",

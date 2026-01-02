@@ -9,7 +9,8 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@arena-epub/shared": "workspace:*"
+    "@arena-epub/shared": "workspace:*",
+    "@arena-epub/template-attention": "workspace:*"
   }
 }
 

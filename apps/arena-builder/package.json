@@ -1,0 +1,22 @@
+{
+  "name": "arena-builder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/cli.ts",
+  "bin": {
+    "arena-builder": "./src/cli.ts"
+  },
+  "scripts": {
+    "build": "bun run src/cli.ts build",
+    "dev": "bun --watch run src/cli.ts"
+  },
+  "dependencies": {
+    "@arena-epub/shared": "workspace:*",
+    "@arena-epub/template-core": "workspace:*",
+    "@arena-epub/book-builder": "workspace:*",
+    "@arena-epub/template-attention": "workspace:*",
+    "@arena-epub/template-digest": "workspace:*"
+  }
+}
+

@@ -6,6 +6,7 @@
  */
 
 import type { ImageRef } from "@arena-epub/shared";
+import type { BaseBuildOptions } from "@arena-epub/template-core";
 
 /**
  * Text roles define the purpose and constraints of text fragments.
@@ -96,7 +97,7 @@ export type ImageDisplay =
  * A section groups spreads under a thematic heading.
  * Sections can have manifesto-style introductions.
  */
-export type Section = {
+export type AttentionSection = {
   id: string;
   title: string;
   introduction?: TextFragment; // MANIFESTO role expected
@@ -111,35 +112,8 @@ export type AttentionBook = {
   subtitle?: string;
   authors: string[];
   language: string;
-  sections: Section[];
+  sections: AttentionSection[];
   colophon?: TextFragment; // End notes / credits
-};
-
-/**
- * Validation result for text fragments
- */
-export type ValidationResult = {
-  valid: boolean;
-  errors: ValidationError[];
-  warnings: ValidationWarning[];
-};
-
-/**
- * Validation error (hard failure)
- */
-export type ValidationError = {
-  code: "EXCEEDS_WORD_LIMIT" | "EMPTY_BODY" | "INVALID_ROLE";
-  message: string;
-  fragmentId?: string;
-};
-
-/**
- * Validation warning (soft issue)
- */
-export type ValidationWarning = {
-  code: "APPROACHING_LIMIT" | "NO_BINDING" | "LONG_FOR_ROLE";
-  message: string;
-  fragmentId?: string;
 };
 
 /**
@@ -160,5 +134,13 @@ export type ClassificationResult = {
   role: TextRole;
   confidence: "HIGH" | "MEDIUM" | "LOW";
   reason: string;
+};
+
+/**
+ * ATTENTION template-specific build options
+ */
+export type AttentionBuildOptions = BaseBuildOptions & {
+  /** Show classification confidence in output */
+  showConfidence?: boolean;
 };
 

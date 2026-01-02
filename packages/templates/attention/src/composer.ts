@@ -12,9 +12,8 @@ import type {
   Spread,
   SpreadLayout,
   SpreadImage,
-  Section,
+  AttentionSection,
   ClassificationContext,
-  FragmentBinding,
 } from "./types.ts";
 import { classifyTextRole } from "./classify.ts";
 import { countWords, validateFragment } from "./constraints.ts";
@@ -45,14 +44,11 @@ export function blockToFragment(
   block: BlockModel,
   context: ClassificationContext
 ): TextFragment | null {
-  // Extract text content
   let text = "";
 
   if (block.kind === "text" && block.html) {
-    // Strip HTML tags for word counting and classification
     text = block.html.replace(/<[^>]*>/g, "").trim();
   } else if (block.kind === "link") {
-    // Use title or description for links
     text = block.title || block.description || "";
   } else if (block.description) {
     text = block.description;
@@ -72,10 +68,8 @@ export function blockToFragment(
     source: block.sourceUrl,
   };
 
-  // Validate and potentially truncate
   const validation = validateFragment(fragment);
   if (!validation.valid) {
-    // Log warning but still include with truncation note
     console.warn(
       `[composer] Fragment exceeds limit: ${fragment.role} (${fragment.wordCount} words)`
     );
@@ -85,7 +79,7 @@ export function blockToFragment(
 }
 
 /**
- * Check if a block has an image (works for image blocks and link blocks with previews)
+ * Check if a block has an image
  */
 export function blockHasImage(block: BlockModel): boolean {
   return block.image !== undefined && block.image !== null;
@@ -93,14 +87,12 @@ export function blockHasImage(block: BlockModel): boolean {
 
 /**
  * Convert any block with an image into a SpreadImage
- * Works for image blocks and link blocks with preview images
  */
 export function blockToSpreadImage(block: BlockModel): SpreadImage | null {
   if (!block.image) {
     return null;
   }
 
-  // For link blocks, use CONTAINED display instead of FULL_BLEED
   const display = block.kind === "link" ? "CONTAINED" : "FULL_BLEED";
 
   return {
@@ -125,12 +117,11 @@ function determineLayout(
   }
 
   if (hasImages && hasText) {
-    // If text is short (captions/annotations), image dominant
     const totalWords = fragments.reduce((sum, f) => sum + f.wordCount, 0);
     if (totalWords < 50) {
       return "IMAGE_DOMINANT";
     }
-    return "IMAGE_DOMINANT"; // Still image-led even with more text
+    return "IMAGE_DOMINANT";
   }
 
   if (!hasImages && hasText) {
@@ -153,7 +144,6 @@ function createSpread(
 ): Spread {
   const layout = determineLayout(images, fragments);
 
-  // Bind text fragments to images if both exist
   if (images.length > 0 && fragments.length > 0) {
     const primaryImage = images[0];
     if (primaryImage) {
@@ -178,10 +168,7 @@ function createSpread(
 }
 
 /**
- * Compose blocks into spreads using ATTENTION! principles:
- * - One dominant image per spread
- * - Text serves as signal/annotation, not content
- * - Visual hierarchy over linear flow
+ * Compose blocks into spreads using ATTENTION! principles
  */
 export function composeSpreads(blocks: BlockModel[]): Spread[] {
   const spreads: Spread[] = [];
@@ -204,9 +191,7 @@ export function composeSpreads(blocks: BlockModel[]): Spread[] {
       nextBlockKind: nextBlock?.kind,
     };
 
-    // Handle pure image blocks
     if (block.kind === "image") {
-      // If we have accumulated content, create a spread first
       if (currentImages.length > 0 || currentFragments.length > 0) {
         spreads.push(createSpread(currentImages, currentFragments, spreadOrder++));
         currentImages = [];
@@ -217,19 +202,15 @@ export function composeSpreads(blocks: BlockModel[]): Spread[] {
       if (spreadImage) {
         currentImages.push(spreadImage);
 
-        // Check if next block is text (caption/annotation)
         if (nextBlock && (nextBlock.kind === "text" || nextBlock.kind === "link")) {
-          // Continue to next iteration to add the text
           continue;
         }
 
-        // Single image spread
         spreads.push(createSpread(currentImages, currentFragments, spreadOrder++));
         currentImages = [];
         currentFragments = [];
       }
     } else if (block.kind === "link" && blockHasImage(block)) {
-      // Link blocks with preview images: create spread with image + title as caption
       if (currentImages.length > 0 || currentFragments.length > 0) {
         spreads.push(createSpread(currentImages, currentFragments, spreadOrder++));
         currentImages = [];
@@ -240,32 +221,26 @@ export function composeSpreads(blocks: BlockModel[]): Spread[] {
       if (spreadImage) {
         currentImages.push(spreadImage);
 
-        // Add title as caption fragment
         const fragment = blockToFragment(block, context);
         if (fragment) {
-          // Override role to CAPTION for link titles with images
           fragment.role = "CAPTION";
           currentFragments.push(fragment);
         }
 
-        // Create spread with image + caption
         spreads.push(createSpread(currentImages, currentFragments, spreadOrder++));
         currentImages = [];
         currentFragments = [];
       }
     } else if (block.kind === "text" || block.kind === "link") {
-      // Text blocks or link blocks without images
       const fragment = blockToFragment(block, context);
       if (fragment) {
         currentFragments.push(fragment);
 
-        // If we have an image + text pair, create spread
         if (currentImages.length > 0) {
           spreads.push(createSpread(currentImages, currentFragments, spreadOrder++));
           currentImages = [];
           currentFragments = [];
         } else if (currentFragments.length >= 2) {
-          // Create tension spread with multiple texts
           spreads.push(createSpread(currentImages, currentFragments, spreadOrder++));
           currentImages = [];
           currentFragments = [];
@@ -274,7 +249,6 @@ export function composeSpreads(blocks: BlockModel[]): Spread[] {
     }
   }
 
-  // Flush remaining content
   if (currentImages.length > 0 || currentFragments.length > 0) {
     spreads.push(createSpread(currentImages, currentFragments, spreadOrder++));
   }
@@ -289,7 +263,7 @@ export function composeSection(
   title: string,
   blocks: BlockModel[],
   introduction?: string
-): Section {
+): AttentionSection {
   const spreads = composeSpreads(blocks);
 
   let introFragment: TextFragment | undefined;

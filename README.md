@@ -1,13 +1,13 @@
-# Are.na Monthly EPUB Builder
+# Arena EPUB Builder
 
-Generate beautiful EPUB 3 ebooks from Are.na channels.
+Generate beautiful EPUB 3 ebooks from Are.na channels with customizable templates.
 
 ## Features
 
+- **Template System**: Choose from multiple book styles (ATTENTION!, Digest, or create your own)
 - Fetch blocks from multiple Are.na channels
-- Filter by date range (monthly), last N blocks, or all blocks
 - Render to valid EPUB 3 format with embedded images
-- Per-channel chapters with table of contents
+- Per-channel organization with table of contents
 - Caching for fast rebuilds
 - Optional EPUBCheck validation
 
@@ -22,34 +22,53 @@ Generate beautiful EPUB 3 ebooks from Are.na channels.
 bun install
 ```
 
-## Usage
+## Quick Start
 
 ```bash
-bun run apps/monthly-builder/src/cli.ts build \
-  --month 2026-01 \
-  --channels my-channel,another-channel \
-  --mode month-range \
-  --language en \
-  --out ./editions/2026-01
+# Build with the digest template (default)
+bun run apps/arena-builder/src/cli.ts build \
+  --title "My Are.na Digest" \
+  --channels my-channel,another-channel
+
+# Build with the ATTENTION! template
+bun run apps/arena-builder/src/cli.ts build \
+  --template attention \
+  --title "Visual Essays" \
+  --channels arena-influences
+
+# List available templates
+bun run apps/arena-builder/src/cli.ts templates
 ```
 
-### Options
+## Templates
+
+### Digest (default)
+
+A clean, readable format where each channel becomes a chapter. Best for:
+- Monthly digests
+- Reading lists
+- Research collections
+
+### ATTENTION!
+
+An editorial, image-dominant style inspired by visual essays. Features:
+- Role-based text classification (captions, annotations, quotes, etc.)
+- Image-dominant spreads with minimal text
+- Archival, neutral aesthetic
+
+## CLI Options
 
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
-| `--month` | `-m` | Month to build (YYYY-MM format) | *required* |
+| `--template` | `-t` | Template to use | `digest` |
+| `--title` | | Book title | *required* |
+| `--subtitle` | | Book subtitle | |
 | `--channels` | `-c` | Comma-separated channel slugs | *required* |
-| `--mode` | | Selection mode: `month-range`, `last-n`, `all` | `month-range` |
+| `--out` | `-o` | Output directory | `./editions/{template}` |
 | `--language` | `-l` | Language code | `en` |
-| `--out` | `-o` | Output directory | `./editions/YYYY-MM` |
+| `--month` | `-m` | Month for digest (YYYY-MM format) | |
 | `--no-cache` | | Disable caching | `false` |
 | `--cache-dir` | | Cache directory | `./cache` |
-
-### Selection Modes
-
-- **month-range**: Only include blocks created within the specified month
-- **last-n**: Include the last 50 blocks from each channel
-- **all**: Include all blocks from each channel
 
 ## Private Channels
 
@@ -66,27 +85,55 @@ Get your token from [Are.na API settings](https://dev.are.na/oauth/applications)
 ```
 arena-digest-monthly/
 ├── apps/
-│   └── monthly-builder/     # CLI application
+│   └── arena-builder/          # Unified CLI application
 ├── packages/
-│   ├── shared/              # Shared types
-│   ├── arena-client/        # Are.na API client
-│   ├── normalizer/          # Block normalization
-│   ├── renderer/            # XHTML rendering
-│   ├── assets/              # Image downloading
-│   ├── book-builder/        # EPUB generation (epubook)
-│   ├── validator/           # EPUBCheck integration
-│   └── publisher/           # Output writing
-├── editions/                # Built EPUBs
-└── cache/                   # API/asset cache
+│   ├── template-core/          # Template interface & types
+│   ├── templates/
+│   │   ├── attention/          # ATTENTION! template
+│   │   └── digest/             # Digest template
+│   ├── book-builder/           # Core pipeline & EPUB assembly
+│   ├── shared/                 # Shared types
+│   ├── arena-client/           # Are.na API client
+│   ├── normalizer/             # Block normalization
+│   ├── assets/                 # Image downloading
+│   ├── validator/              # EPUBCheck integration
+│   └── publisher/              # Output writing
+├── editions/                   # Built EPUBs
+└── cache/                      # API/asset cache
+```
+
+## Creating Custom Templates
+
+Templates implement the `Template` interface from `@arena-epub/template-core`:
+
+```typescript
+import type { Template, TemplateContext, BookContent, RenderedPage } from "@arena-epub/template-core";
+
+export const myTemplate: Template = {
+  name: "my-template",
+  description: "My custom template",
+  
+  compose(context, options) {
+    // Transform blocks into book structure
+    return { title: options.title, sections: [...], ... };
+  },
+  
+  render(content, context, options) {
+    // Render to XHTML pages
+    return pages;
+  },
+  
+  getStyles(options) {
+    // Return CSS
+    return `body { ... }`;
+  }
+};
 ```
 
 ## Output
 
-Each build creates:
-
-- `arena-YYYY-MM.epub` - The EPUB file
-- `edition.json` - Build manifest for reproducibility
-- `build.log` - Build log
+Each build creates an EPUB file in the output directory:
+- `{title}.epub` - The EPUB file
 
 ## Validation
 

@@ -1,10 +1,10 @@
 {
   "name": "arena-epub",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": ["apps/*", "packages/*", "packages/templates/*"],
   "scripts": {
-    "build": "bun run --filter monthly-builder build",
-    "dev": "bun run --filter monthly-builder dev"
+    "build": "bun run apps/arena-builder/src/cli.ts build",
+    "templates": "bun run apps/arena-builder/src/cli.ts templates"
   },
   "devDependencies": {
     "@types/bun": "latest"

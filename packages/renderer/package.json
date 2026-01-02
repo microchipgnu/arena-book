@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@arena-epub/shared": "workspace:*",
+    "@arena-epub/template-digest": "workspace:*",
     "sanitize-html": "^2.11.0"
   }
 }
