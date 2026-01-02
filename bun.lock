@@ -10,6 +10,22 @@
         "typescript": "^5",
       },
     },
+    "apps/attention-builder": {
+      "name": "attention-builder",
+      "version": "0.1.0",
+      "bin": {
+        "attention": "./src/cli.ts",
+      },
+      "dependencies": {
+        "@arena-epub/arena-client": "workspace:*",
+        "@arena-epub/assets": "workspace:*",
+        "@arena-epub/attention-schema": "workspace:*",
+        "@arena-epub/book-builder": "workspace:*",
+        "@arena-epub/normalizer": "workspace:*",
+        "@arena-epub/shared": "workspace:*",
+        "epubook": "^0.0.11",
+      },
+    },
     "apps/monthly-builder": {
       "name": "monthly-builder",
       "version": "0.1.0",
@@ -36,6 +52,13 @@
     },
     "packages/assets": {
       "name": "@arena-epub/assets",
+      "version": "0.1.0",
+      "dependencies": {
+        "@arena-epub/shared": "workspace:*",
+      },
+    },
+    "packages/attention-schema": {
+      "name": "@arena-epub/attention-schema",
       "version": "0.1.0",
       "dependencies": {
         "@arena-epub/shared": "workspace:*",
@@ -88,6 +111,8 @@
 
     "@arena-epub/assets": ["@arena-epub/assets@workspace:packages/assets"],
 
+    "@arena-epub/attention-schema": ["@arena-epub/attention-schema@workspace:packages/attention-schema"],
+
     "@arena-epub/book-builder": ["@arena-epub/book-builder@workspace:packages/book-builder"],
 
     "@arena-epub/normalizer": ["@arena-epub/normalizer@workspace:packages/normalizer"],
@@ -107,6 +132,8 @@
     "@types/bun": ["@types/bun@1.3.5", "", { "dependencies": { "bun-types": "1.3.5" } }, "sha512-RnygCqNrd3srIPEWBd5LFeUYG7plCoH2Yw9WaZGyNmdTEei+gWaHqydbaIRkIkcbXwhBT94q78QljxN0Sk838w=="],
 
     "@types/node": ["@types/node@25.0.3", "", { "dependencies": { "undici-types": "~7.16.0" } }, "sha512-W609buLVRVmeW693xKfzHeIV6nJGGz98uCPfeXI1ELMLXVeKYZ9m15fAMSaUPBHYLGFsVRcMmSCksQOrZV9BYA=="],
+
+    "attention-builder": ["attention-builder@workspace:apps/attention-builder"],
 
     "bun-types": ["bun-types@1.3.5", "", { "dependencies": { "@types/node": "*" } }, "sha512-inmAYe2PFLs0SUbFOWSVD24sg1jFlMPxOjOSSCYqUgn4Hsc3rDc7dFvfVYjFPNHtov6kgUeulV4SxbuIV/stPw=="],
 

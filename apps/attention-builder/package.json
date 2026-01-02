@@ -1,0 +1,23 @@
+{
+  "name": "attention-builder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "attention": "./src/cli.ts"
+  },
+  "scripts": {
+    "build": "bun run src/cli.ts",
+    "dev": "bun --watch src/cli.ts"
+  },
+  "dependencies": {
+    "@arena-epub/shared": "workspace:*",
+    "@arena-epub/attention-schema": "workspace:*",
+    "@arena-epub/arena-client": "workspace:*",
+    "@arena-epub/normalizer": "workspace:*",
+    "@arena-epub/assets": "workspace:*",
+    "@arena-epub/book-builder": "workspace:*",
+    "epubook": "^0.0.11"
+  }
+}
+
