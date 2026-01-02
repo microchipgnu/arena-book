@@ -1,0 +1,161 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "arena-digest-monthly",
+      "devDependencies": {
+        "@types/bun": "latest",
+      },
+      "peerDependencies": {
+        "typescript": "^5",
+      },
+    },
+    "apps/monthly-builder": {
+      "name": "monthly-builder",
+      "version": "0.1.0",
+      "bin": {
+        "arena-epub": "./src/cli.ts",
+      },
+      "dependencies": {
+        "@arena-epub/arena-client": "workspace:*",
+        "@arena-epub/assets": "workspace:*",
+        "@arena-epub/book-builder": "workspace:*",
+        "@arena-epub/normalizer": "workspace:*",
+        "@arena-epub/publisher": "workspace:*",
+        "@arena-epub/renderer": "workspace:*",
+        "@arena-epub/shared": "workspace:*",
+        "@arena-epub/validator": "workspace:*",
+      },
+    },
+    "packages/arena-client": {
+      "name": "@arena-epub/arena-client",
+      "version": "0.1.0",
+      "dependencies": {
+        "@arena-epub/shared": "workspace:*",
+      },
+    },
+    "packages/assets": {
+      "name": "@arena-epub/assets",
+      "version": "0.1.0",
+      "dependencies": {
+        "@arena-epub/shared": "workspace:*",
+      },
+    },
+    "packages/book-builder": {
+      "name": "@arena-epub/book-builder",
+      "version": "0.1.0",
+      "dependencies": {
+        "@arena-epub/shared": "workspace:*",
+        "epubook": "^0.0.11",
+      },
+    },
+    "packages/normalizer": {
+      "name": "@arena-epub/normalizer",
+      "version": "0.1.0",
+      "dependencies": {
+        "@arena-epub/shared": "workspace:*",
+      },
+    },
+    "packages/publisher": {
+      "name": "@arena-epub/publisher",
+      "version": "0.1.0",
+      "dependencies": {
+        "@arena-epub/shared": "workspace:*",
+      },
+    },
+    "packages/renderer": {
+      "name": "@arena-epub/renderer",
+      "version": "0.1.0",
+      "dependencies": {
+        "@arena-epub/shared": "workspace:*",
+        "sanitize-html": "^2.11.0",
+      },
+    },
+    "packages/shared": {
+      "name": "@arena-epub/shared",
+      "version": "0.1.0",
+    },
+    "packages/validator": {
+      "name": "@arena-epub/validator",
+      "version": "0.1.0",
+      "dependencies": {
+        "@arena-epub/shared": "workspace:*",
+      },
+    },
+  },
+  "packages": {
+    "@arena-epub/arena-client": ["@arena-epub/arena-client@workspace:packages/arena-client"],
+
+    "@arena-epub/assets": ["@arena-epub/assets@workspace:packages/assets"],
+
+    "@arena-epub/book-builder": ["@arena-epub/book-builder@workspace:packages/book-builder"],
+
+    "@arena-epub/normalizer": ["@arena-epub/normalizer@workspace:packages/normalizer"],
+
+    "@arena-epub/publisher": ["@arena-epub/publisher@workspace:packages/publisher"],
+
+    "@arena-epub/renderer": ["@arena-epub/renderer@workspace:packages/renderer"],
+
+    "@arena-epub/shared": ["@arena-epub/shared@workspace:packages/shared"],
+
+    "@arena-epub/validator": ["@arena-epub/validator@workspace:packages/validator"],
+
+    "@epubook/core": ["@epubook/core@0.0.11", "", { "dependencies": { "defu": "^6.1.2", "fast-xml-parser": "^4.2.7", "fflate": "^0.8.0", "pathe": "^1.1.1" } }, "sha512-ZCAdshohiobofgAXC5M+wltOis2sJKq5ZZyW+AofmpA+FTigdZZ0mEhYTIc/l9pS7rd4zURzYY79IgMqDsuuhA=="],
+
+    "@epubook/theme-default": ["@epubook/theme-default@0.0.11", "", { "dependencies": { "@epubook/core": "0.0.11" } }, "sha512-10vGY8PEQfFctTKR7mw5Jx5jeDEeDjCoR86OBg2YS5y8Du6mhRJzGarhjDrx7HwDMaSvd74x9LpY7+PakQlaYg=="],
+
+    "@types/bun": ["@types/bun@1.3.5", "", { "dependencies": { "bun-types": "1.3.5" } }, "sha512-RnygCqNrd3srIPEWBd5LFeUYG7plCoH2Yw9WaZGyNmdTEei+gWaHqydbaIRkIkcbXwhBT94q78QljxN0Sk838w=="],
+
+    "@types/node": ["@types/node@25.0.3", "", { "dependencies": { "undici-types": "~7.16.0" } }, "sha512-W609buLVRVmeW693xKfzHeIV6nJGGz98uCPfeXI1ELMLXVeKYZ9m15fAMSaUPBHYLGFsVRcMmSCksQOrZV9BYA=="],
+
+    "bun-types": ["bun-types@1.3.5", "", { "dependencies": { "@types/node": "*" } }, "sha512-inmAYe2PFLs0SUbFOWSVD24sg1jFlMPxOjOSSCYqUgn4Hsc3rDc7dFvfVYjFPNHtov6kgUeulV4SxbuIV/stPw=="],
+
+    "deepmerge": ["deepmerge@4.3.1", "", {}, "sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A=="],
+
+    "defu": ["defu@6.1.4", "", {}, "sha512-mEQCMmwJu317oSz8CwdIOdwf3xMif1ttiM8LTufzc3g6kR+9Pe236twL8j3IYT1F7GfRgGcW6MWxzZjLIkuHIg=="],
+
+    "dom-serializer": ["dom-serializer@2.0.0", "", { "dependencies": { "domelementtype": "^2.3.0", "domhandler": "^5.0.2", "entities": "^4.2.0" } }, "sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg=="],
+
+    "domelementtype": ["domelementtype@2.3.0", "", {}, "sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw=="],
+
+    "domhandler": ["domhandler@5.0.3", "", { "dependencies": { "domelementtype": "^2.3.0" } }, "sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w=="],
+
+    "domutils": ["domutils@3.2.2", "", { "dependencies": { "dom-serializer": "^2.0.0", "domelementtype": "^2.3.0", "domhandler": "^5.0.3" } }, "sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw=="],
+
+    "entities": ["entities@4.5.0", "", {}, "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw=="],
+
+    "epubook": ["epubook@0.0.11", "", { "dependencies": { "@epubook/core": "0.0.11", "@epubook/theme-default": "0.0.11" } }, "sha512-RMzcML81Ny2FnhWCeoUDlYInMrwoHh6T87C22sh0ROufbEZDOtWlhM7DR63gBxmy5Ly1UcWW0MU5ToLeC+xUGw=="],
+
+    "escape-string-regexp": ["escape-string-regexp@4.0.0", "", {}, "sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA=="],
+
+    "fast-xml-parser": ["fast-xml-parser@4.5.3", "", { "dependencies": { "strnum": "^1.1.1" }, "bin": { "fxparser": "src/cli/cli.js" } }, "sha512-RKihhV+SHsIUGXObeVy9AXiBbFwkVk7Syp8XgwN5U3JV416+Gwp/GO9i0JYKmikykgz/UHRrrV4ROuZEo/T0ig=="],
+
+    "fflate": ["fflate@0.8.2", "", {}, "sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A=="],
+
+    "htmlparser2": ["htmlparser2@8.0.2", "", { "dependencies": { "domelementtype": "^2.3.0", "domhandler": "^5.0.3", "domutils": "^3.0.1", "entities": "^4.4.0" } }, "sha512-GYdjWKDkbRLkZ5geuHs5NY1puJ+PXwP7+fHPRz06Eirsb9ugf6d8kkXav6ADhcODhFFPMIXyxkxSuMf3D6NCFA=="],
+
+    "is-plain-object": ["is-plain-object@5.0.0", "", {}, "sha512-VRSzKkbMm5jMDoKLbltAkFQ5Qr7VDiTFGXxYFXXowVj387GeGNOCsOH6Msy00SGZ3Fp84b1Naa1psqgcCIEP5Q=="],
+
+    "monthly-builder": ["monthly-builder@workspace:apps/monthly-builder"],
+
+    "nanoid": ["nanoid@3.3.11", "", { "bin": { "nanoid": "bin/nanoid.cjs" } }, "sha512-N8SpfPUnUp1bK+PMYW8qSWdl9U+wwNWI4QKxOYDy9JAro3WMX7p2OeVRF9v+347pnakNevPmiHhNmZ2HbFA76w=="],
+
+    "parse-srcset": ["parse-srcset@1.0.2", "", {}, "sha512-/2qh0lav6CmI15FzA3i/2Bzk2zCgQhGMkvhOhKNcBVQ1ldgpbfiNTVslmooUmWJcADi1f1kIeynbDRVzNlfR6Q=="],
+
+    "pathe": ["pathe@1.1.2", "", {}, "sha512-whLdWMYL2TwI08hn8/ZqAbrVemu0LNaNNJZX73O6qaIdCTfXutsLhMkjdENX0qhsQ9uIimo4/aQOmXkoon2nDQ=="],
+
+    "picocolors": ["picocolors@1.1.1", "", {}, "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA=="],
+
+    "postcss": ["postcss@8.5.6", "", { "dependencies": { "nanoid": "^3.3.11", "picocolors": "^1.1.1", "source-map-js": "^1.2.1" } }, "sha512-3Ybi1tAuwAP9s0r1UQ2J4n5Y0G05bJkpUIO0/bI9MhwmD70S5aTWbXGBwxHrelT+XM1k6dM0pk+SwNkpTRN7Pg=="],
+
+    "sanitize-html": ["sanitize-html@2.17.0", "", { "dependencies": { "deepmerge": "^4.2.2", "escape-string-regexp": "^4.0.0", "htmlparser2": "^8.0.0", "is-plain-object": "^5.0.0", "parse-srcset": "^1.0.2", "postcss": "^8.3.11" } }, "sha512-dLAADUSS8rBwhaevT12yCezvioCA+bmUTPH/u57xKPT8d++voeYE6HeluA/bPbQ15TwDBG2ii+QZIEmYx8VdxA=="],
+
+    "source-map-js": ["source-map-js@1.2.1", "", {}, "sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA=="],
+
+    "strnum": ["strnum@1.1.2", "", {}, "sha512-vrN+B7DBIoTTZjnPNewwhx6cBA/H+IS7rfW68n7XxC1y7uoiGQBxaKzqucGUgavX15dJgiGztLJ8vxuEzwqBdA=="],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+
+    "undici-types": ["undici-types@7.16.0", "", {}, "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw=="],
+  }
+}

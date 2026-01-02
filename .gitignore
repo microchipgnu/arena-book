@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Cache
+cache/arena/
+cache/assets/
+
+# Build outputs
+editions/*/*.epub
+editions/*/*.log
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+{
+  "name": "arena-epub",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build": "bun run --filter monthly-builder build",
+    "dev": "bun run --filter monthly-builder dev"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
