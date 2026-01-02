@@ -196,13 +196,14 @@ export class AssetDownloader {
   }
 
   /**
-   * Extract all image URLs from blocks
+   * Extract all image URLs from blocks (includes link blocks with preview images)
    */
   collectImageUrls(blocks: BlockModel[]): string[] {
     const urls: string[] = [];
 
     for (const block of blocks) {
-      if (block.kind === "image" && block.image?.url) {
+      // Collect from any block that has an image (image blocks, link blocks with previews, etc.)
+      if (block.image?.url) {
         urls.push(block.image.url);
       }
     }

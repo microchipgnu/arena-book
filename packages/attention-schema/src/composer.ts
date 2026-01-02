@@ -85,17 +85,28 @@ export function blockToFragment(
 }
 
 /**
- * Convert an image block into a SpreadImage
+ * Check if a block has an image (works for image blocks and link blocks with previews)
+ */
+export function blockHasImage(block: BlockModel): boolean {
+  return block.image !== undefined && block.image !== null;
+}
+
+/**
+ * Convert any block with an image into a SpreadImage
+ * Works for image blocks and link blocks with preview images
  */
 export function blockToSpreadImage(block: BlockModel): SpreadImage | null {
   if (!block.image) {
     return null;
   }
 
+  // For link blocks, use CONTAINED display instead of FULL_BLEED
+  const display = block.kind === "link" ? "CONTAINED" : "FULL_BLEED";
+
   return {
     id: block.id,
     image: block.image,
-    display: "FULL_BLEED", // Default to full bleed for ATTENTION! style
+    display,
   };
 }
 
@@ -193,6 +204,7 @@ export function composeSpreads(blocks: BlockModel[]): Spread[] {
       nextBlockKind: nextBlock?.kind,
     };
 
+    // Handle pure image blocks
     if (block.kind === "image") {
       // If we have accumulated content, create a spread first
       if (currentImages.length > 0 || currentFragments.length > 0) {
@@ -216,7 +228,33 @@ export function composeSpreads(blocks: BlockModel[]): Spread[] {
         currentImages = [];
         currentFragments = [];
       }
+    } else if (block.kind === "link" && blockHasImage(block)) {
+      // Link blocks with preview images: create spread with image + title as caption
+      if (currentImages.length > 0 || currentFragments.length > 0) {
+        spreads.push(createSpread(currentImages, currentFragments, spreadOrder++));
+        currentImages = [];
+        currentFragments = [];
+      }
+
+      const spreadImage = blockToSpreadImage(block);
+      if (spreadImage) {
+        currentImages.push(spreadImage);
+
+        // Add title as caption fragment
+        const fragment = blockToFragment(block, context);
+        if (fragment) {
+          // Override role to CAPTION for link titles with images
+          fragment.role = "CAPTION";
+          currentFragments.push(fragment);
+        }
+
+        // Create spread with image + caption
+        spreads.push(createSpread(currentImages, currentFragments, spreadOrder++));
+        currentImages = [];
+        currentFragments = [];
+      }
     } else if (block.kind === "text" || block.kind === "link") {
+      // Text blocks or link blocks without images
       const fragment = blockToFragment(block, context);
       if (fragment) {
         currentFragments.push(fragment);

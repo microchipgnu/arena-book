@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" xmlns:epub="http://www.idpf.org/2007/ops" unique-identifier="uuid" version="3.0">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="uuid">cad3bcd6-2d0a-41fc-ac44-23529b8f90ab</dc:identifier>
+    <dc:title>Arena Influences</dc:title>
+    <dc:language>en</dc:language>
+    <dc:creator id="creator">unknown</dc:creator>
+    <dc:date>2026-01-02T07:50:20Z</dc:date>
+    <dc:description></dc:description>
+    <meta property="dcterms:modified">2026-01-02T07:50:20Z</meta>
+    <meta refines="#creator" property="file-as">unknown</meta>
+  </metadata>
+  <manifest>
+    <item href="styles/attention.css" id="styles_attention" media-type="text/css"/>
+    <item href="images/4ba76cd82f7a.jpg" id="images_4ba76cd82f7a" media-type="image/jpeg"/>
+    <item href="images/e8e3ac48b858.jpg" id="images_e8e3ac48b858" media-type="image/jpeg"/>
+    <item href="images/08d362d1d907.gif" id="images_08d362d1d907" media-type="image/gif"/>
+    <item href="images/39b2917b2446.gif" id="images_39b2917b2446" media-type="image/gif"/>
+    <item href="images/00e3dc249eb1.png" id="images_00e3dc249eb1" media-type="image/png"/>
+    <item href="images/49f96e4522da.jpg" id="images_49f96e4522da" media-type="image/jpeg"/>
+    <item href="images/40afcde8f51a.jpg" id="images_40afcde8f51a" media-type="image/jpeg"/>
+    <item href="images/9f6acb09f66f.png" id="images_9f6acb09f66f" media-type="image/png"/>
+    <item href="images/17d1d5eb563a.jpg" id="images_17d1d5eb563a" media-type="image/jpeg"/>
+    <item href="images/70966a5f7d69.gif" id="images_70966a5f7d69" media-type="image/gif"/>
+    <item href="images/8522d4f0c48a.gif" id="images_8522d4f0c48a" media-type="image/gif"/>
+    <item href="images/8ffcc338a30a.jpg" id="images_8ffcc338a30a" media-type="image/jpeg"/>
+    <item href="images/cc637cb62bd1.jpg" id="images_cc637cb62bd1" media-type="image/jpeg"/>
+    <item href="images/e1b6366dd38e.jpg" id="images_e1b6366dd38e" media-type="image/jpeg"/>
+    <item href="images/e30841dffa00.jpg" id="images_e30841dffa00" media-type="image/jpeg"/>
+    <item href="images/8afe467cb378.gif" id="images_8afe467cb378" media-type="image/gif"/>
+    <item href="images/ac5625323a6d.jpg" id="images_ac5625323a6d" media-type="image/jpeg"/>
+    <item href="images/1dd7739f9d84.jpg" id="images_1dd7739f9d84" media-type="image/jpeg"/>
+    <item href="images/6b9113819ef9.jpg" id="images_6b9113819ef9" media-type="image/jpeg"/>
+    <item href="images/4ac08eb8f062.jpg" id="images_4ac08eb8f062" media-type="image/jpeg"/>
+    <item href="images/5ccc8a9fbd41.jpg" id="images_5ccc8a9fbd41" media-type="image/jpeg"/>
+    <item href="images/8a1c55a4eee5.png" id="images_8a1c55a4eee5" media-type="image/png"/>
+    <item href="images/c2d78bdc63e6.jpg" id="images_c2d78bdc63e6" media-type="image/jpeg"/>
+    <item href="images/43346244de39.gif" id="images_43346244de39" media-type="image/gif"/>
+    <item href="images/5d344a3cce93.jpg" id="images_5d344a3cce93" media-type="image/jpeg"/>
+    <item href="images/878c4935ced2.png" id="images_878c4935ced2" media-type="image/png"/>
+    <item href="images/72b56097c43a.jpg" id="images_72b56097c43a" media-type="image/jpeg"/>
+    <item href="images/f32a67367dbc.jpg" id="images_f32a67367dbc" media-type="image/jpeg"/>
+    <item href="images/977096a7d4cb.jpg" id="images_977096a7d4cb" media-type="image/jpeg"/>
+    <item href="images/8a5e2f9ab1c0.jpg" id="images_8a5e2f9ab1c0" media-type="image/jpeg"/>
+    <item href="images/203de727e204.jpg" id="images_203de727e204" media-type="image/jpeg"/>
+    <item href="images/ab79766316fe.jpg" id="images_ab79766316fe" media-type="image/jpeg"/>
+    <item href="images/ba9cd383b320.jpg" id="images_ba9cd383b320" media-type="image/jpeg"/>
+    <item href="images/4c41e16e95db.jpg" id="images_4c41e16e95db" media-type="image/jpeg"/>
+    <item href="images/10db8d7fc573.png" id="images_10db8d7fc573" media-type="image/png"/>
+    <item href="images/ef8a0a66ab4a.gif" id="images_ef8a0a66ab4a" media-type="image/gif"/>
+    <item href="images/95933cff0e52.jpg" id="images_95933cff0e52" media-type="image/jpeg"/>
+    <item href="images/1fd8107cdfe2.gif" id="images_1fd8107cdfe2" media-type="image/gif"/>
+    <item href="images/187fb0a8edd8.jpg" id="images_187fb0a8edd8" media-type="image/jpeg"/>
+    <item href="images/815d16f53276.jpg" id="images_815d16f53276" media-type="image/jpeg"/>
+    <item href="images/9d0ea2321212.jpg" id="images_9d0ea2321212" media-type="image/jpeg"/>
+    <item href="images/f5a1a04a6f98.gif" id="images_f5a1a04a6f98" media-type="image/gif"/>
+    <item href="images/c3d964524cdd.jpg" id="images_c3d964524cdd" media-type="image/jpeg"/>
+    <item href="images/f9b6368ecd53.png" id="images_f9b6368ecd53" media-type="image/png"/>
+    <item href="images/09fcab5c36b0.jpg" id="images_09fcab5c36b0" media-type="image/jpeg"/>
+    <item href="text/title.xhtml" id="text_title" media-type="application/xhtml+xml"/>
+    <item href="text/section-1.xhtml" id="text_section-1" media-type="application/xhtml+xml"/>
+    <item href="nav.xhtml" id="nav" media-type="application/xhtml+xml" properties="nav"/>
+  </manifest>
+  <spine>
+    <itemref idref="text_title"/>
+    <itemref idref="text_section-1"/>
+  </spine>
+</package>

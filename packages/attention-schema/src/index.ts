@@ -49,6 +49,7 @@ export {
   composeSection,
   blockToFragment,
   blockToSpreadImage,
+  blockHasImage,
   resetIdCounters,
 } from "./composer.ts";
 

@@ -99,20 +99,33 @@ export async function buildAttentionEdition(
   const assets = await assetDownloader.downloadBlockAssets(allBlocks);
   console.log(`  └─ Downloaded ${assets.length} assets`);
 
+  // Build a URL → contentRef lookup map (includes both image blocks and link blocks with previews)
+  const urlToContentRef = new Map<string, string>();
+  for (const block of allBlocks) {
+    if (block.image?.url) {
+      const contentRef = assetDownloader.getAssetContentRef(block.image.url);
+      if (contentRef) {
+        urlToContentRef.set(block.image.url, contentRef);
+      }
+    }
+  }
+
   // Update image URLs in sections to use local paths
+  let updatedCount = 0;
   for (const section of sections) {
     for (const spread of section.spreads) {
       for (const img of spread.images) {
-        const asset = assets.find((a) =>
-          img.image.url.includes(a.id) ||
-          a.href.includes(img.id)
-        );
-        if (asset) {
-          img.image.url = asset.contentRef;
+        const contentRef = urlToContentRef.get(img.image.url);
+        if (contentRef) {
+          img.image.url = contentRef;
+          updatedCount++;
+        } else {
+          console.warn(`[build] No asset found for image: ${img.image.url.slice(0, 60)}...`);
         }
       }
     }
   }
+  console.log(`  └─ Mapped ${updatedCount} image URLs to local assets`);
 
   // Build book model
   const book: AttentionBook = {
